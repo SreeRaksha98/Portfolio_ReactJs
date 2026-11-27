@@ -22,45 +22,61 @@ export default function Projects({ user, repos }) {
 }
 
 export async function getServerSideProps({ res }) {
-	{/*This gets called on every request*/}
 	res.setHeader(
 		'Cache-Control',
 		'public, s-maxage=600, stale-while-revalidate=59'
 	)
 
-	const [ gitUserRes, gitReposRes] = await Promise.all( [
-		fetch(`https://api.github.com/users/${settings.username.github}`),
-		fetch(`https://api.github.com/users/${settings.username.github}/repos`),
-	] )
-	
-	let [ user, repos] = await Promise.all( [
-		gitUserRes.json(),
-		gitReposRes.json(), 
-	] )
-
-	if (user.login) {
-		user = [user].map( 
-			({ login, name, avatar_url, html_url }) => ({ login, name, avatar_url, html_url })
-		)
+	const fetchGitHubJson = async (url) => {
+		try {
+			const response = await fetch(url)
+			if (!response.ok) {
+				throw new Error(`GitHub request failed with ${response.status} ${response.statusText}`)
+			}
+			return await response.json()
+		} catch (error) {
+			console.error(`Unable to load GitHub data from ${url}:`, error)
+			return null
+		}
 	}
-	
-	if (repos.length) {
-		repos = repos.map( 
+
+	const [userData, reposData] = await Promise.all([
+		fetchGitHubJson(`https://api.github.com/users/${settings.username.github}`),
+		fetchGitHubJson(`https://api.github.com/users/${settings.username.github}/repos`),
+	])
+
+	let user = []
+	if (userData && typeof userData.login === 'string') {
+		user = [{
+			login: userData.login,
+			name: userData.name,
+			avatar_url: userData.avatar_url,
+			html_url: userData.html_url,
+		}]
+	} else if (userData) {
+		console.error('Unexpected GitHub profile response:', userData)
+	}
+
+	let repos = []
+	if (Array.isArray(reposData)) {
+		repos = reposData.map(
 			({ name, fork, description, forks_count, html_url, language, watchers, default_branch, homepage, pushed_at, topics }) => {
-				const timestamp = Math.floor(new Date(pushed_at) / 1000)
-				return ({ name, fork, description, forks_count, html_url, language, watchers, default_branch, homepage, timestamp, topics, pushed_at })
+				const parsedTimestamp = Date.parse(pushed_at || '')
+				const timestamp = Number.isFinite(parsedTimestamp) ? Math.floor(parsedTimestamp / 1000) : 0
+				return {
+					name, fork, description, forks_count, html_url, language, watchers,
+					default_branch, homepage, timestamp,
+					topics: Array.isArray(topics) ? topics : [],
+					pushed_at,
+				}
 			}
 		)
 
-		repos.sort( (a, b) => b.timestamp - a.timestamp )
-
-		repos = repos.filter( (e, i) => {
-			if ( i < 8 && ! e.topics.includes('github-config')) return e
-			return false
-		})
+		repos.sort((a, b) => b.timestamp - a.timestamp)
+		repos = repos.filter((repo, index) => index < 8 && !repo.topics.includes('github-config'))
+	} else if (reposData) {
+		console.error('Unexpected GitHub repositories response:', reposData)
 	}
-
-	if (!repos || !user) { return { notFound: true,	} }
 
 	return { props: { repos, user } }
 }

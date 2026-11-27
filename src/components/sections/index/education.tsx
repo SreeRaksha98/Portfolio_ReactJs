@@ -56,6 +56,7 @@ export default function Education() {
                   </div>
                 </div>
               </div>
+
               <div className="flex flex-row-reverse md:contents">
                 <div
                   className={`${about.eachEdu} w-full col-start-1 col-end-5 p-4 rounded-xl my-4 ml-auto border border-gray-300`}
@@ -75,6 +76,7 @@ export default function Education() {
                   <div className="w-6 h-6 absolute top-1/2 -mt-3 border-2 border-blue-500 rounded-full bg-gray-100 shadow"></div>
                 </div>
               </div>
+
               <div className="flex md:contents">
                 <div className="col-start-5 col-end-6 mr-10 md:mx-auto relative">
                   <div className="h-full w-6 flex items-center justify-center">
@@ -95,11 +97,12 @@ export default function Education() {
                   </div>
                 </div>
               </div>
+
               <div className="flex flex-row-reverse md:contents">
                 <div
                   className={`${about.eachEdu} w-full col-start-1 col-end-5 p-4 rounded-xl my-4 ml-auto border border-gray-300`}
                 >
-                  <h3 className="font-semibold text-xl mb-1">2024-current</h3>
+                  <h3 className="font-semibold text-xl mb-1">2024-2026</h3>
                   <div className="text-gray-600">
                     <strong>Senior Software Engineer</strong>
                     <br />
@@ -115,6 +118,28 @@ export default function Education() {
                   <div className="w-6 h-6 absolute top-1/2 -mt-3 border-2 border-blue-500 rounded-full bg-gray-100 shadow"></div>
                 </div>
               </div>
+
+              <div className="flex md:contents">
+                <div className="col-start-5 col-end-6 mr-10 md:mx-auto relative">
+                  <div className="h-full w-6 flex items-center justify-center">
+                    <div className="h-full w-0.5 bg-gray-200 pointer-events-none"></div>
+                  </div>
+
+                  <div className="w-6 h-6 absolute top-1/2 -mt-3 border-2 border-blue-500 rounded-full bg-gray-100 shadow"></div>
+                </div>
+
+                <div
+                  className={`${about.eachEdu} w-full col-start-6 col-end-10 my-4 mr-auto p-4 border border-gray-300 rounded-xl`}
+                >
+                  <h3 className="font-semibold text-xl mb-1">2026-Current</h3>
+                  <div className="text-gray-600">
+                    <strong>Senior Software Engineer</strong>
+                    <br />
+                    ACS
+                  </div>
+                </div>
+              </div>
+
             </div>
           </div>
         </Container>
