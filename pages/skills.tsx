@@ -1,5 +1,3 @@
-const Custom404 = dynamic(import("../src/components/blocks/errors/custom404"));
-import dynamic from "next/dynamic";
 import React, {useEffect} from 'react'
 import {m, useAnimation} from "framer-motion"
 import Container from '../src/components/structure/container';
